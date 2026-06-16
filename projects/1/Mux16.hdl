@@ -1,0 +1,82 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/1/Mux16.hdl
+/**
+ * 16-bit multiplexor: 
+ * for i = 0, ..., 15:
+ * if (sel = 0) out[i] = a[i], else out[i] = b[i]
+ */
+CHIP Mux16 {
+    IN a[16], b[16], sel;
+    OUT out[16];
+
+    PARTS:
+    Not(in = sel, out = notsel);
+    Nand(a = a[0], b = notsel, out = lhs0);
+    Nand(a = sel, b = b[0], out = rhs0);
+    Nand(a = lhs0, b = rhs0, out = out[0]);
+     
+    Nand(a = a[1], b = notsel, out = lhs1);
+    Nand(a = sel, b = b[1], out = rhs1);
+    Nand(a = lhs1, b = rhs1, out = out[1]);
+     
+    Nand(a = a[2], b = notsel, out = lhs2);
+    Nand(a = sel, b = b[2], out = rhs2);
+    Nand(a = lhs2, b = rhs2, out = out[2]);
+     
+    Nand(a = a[3], b = notsel, out = lhs3);
+    Nand(a = sel, b = b[3], out = rhs3);
+    Nand(a = lhs3, b = rhs3, out = out[3]);
+
+     
+    Nand(a = a[4], b = notsel, out = lhs4);
+    Nand(a = sel, b = b[4], out = rhs4);
+    Nand(a = lhs4, b = rhs4, out = out[4]);
+     
+    Nand(a = a[5], b = notsel, out = lhs5);
+    Nand(a = sel, b = b[5], out = rhs5);
+    Nand(a = lhs5, b = rhs5, out = out[5]);
+     
+    Nand(a = a[6], b = notsel, out = lhs6);
+    Nand(a = sel, b = b[6], out = rhs6);
+    Nand(a = lhs6, b = rhs6, out = out[6]);
+     
+    Nand(a = a[7], b = notsel, out = lhs7);
+    Nand(a = sel, b = b[7], out = rhs7);
+    Nand(a = lhs7, b = rhs7, out = out[7]);
+
+     
+    Nand(a = a[8], b = notsel, out = lhs8);
+    Nand(a = sel, b = b[8], out = rhs8);
+    Nand(a = lhs8, b = rhs8, out = out[8]);
+     
+    Nand(a = a[9], b = notsel, out = lhs9);
+    Nand(a = sel, b = b[9], out = rhs9);
+    Nand(a = lhs9, b = rhs9, out = out[9]);
+     
+    Nand(a = a[10], b = notsel, out = lhs10);
+    Nand(a = sel, b = b[10], out = rhs10);
+    Nand(a = lhs10, b = rhs10, out = out[10]);
+     
+    Nand(a = a[11], b = notsel, out = lhs11);
+    Nand(a = sel, b = b[11], out = rhs11);
+    Nand(a = lhs11, b = rhs11, out = out[11]);
+
+     
+    Nand(a = a[12], b = notsel, out = lhs12);
+    Nand(a = sel, b = b[12], out = rhs12);
+    Nand(a = lhs12, b = rhs12, out = out[12]);
+     
+    Nand(a = a[13], b = notsel, out = lhs13);
+    Nand(a = sel, b = b[13], out = rhs13);
+    Nand(a = lhs13, b = rhs13, out = out[13]);
+     
+    Nand(a = a[14], b = notsel, out = lhs14);
+    Nand(a = sel, b = b[14], out = rhs14);
+    Nand(a = lhs14, b = rhs14, out = out[14]);
+     
+    Nand(a = a[15], b = notsel, out = lhs15);
+    Nand(a = sel, b = b[15], out = rhs15);
+    Nand(a = lhs15, b = rhs15, out = out[15]);
+}
